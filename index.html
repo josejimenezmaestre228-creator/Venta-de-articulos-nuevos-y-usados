@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Compra Venta Express JJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f8fb; --card:#fff; --muted:#6b7280; --accent:#ff6f61; --accent-2:#ff856d;
+    --shadow: 0 10px 30px rgba(16,24,40,0.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:#0f172a}
+  header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:28px 18px;text-align:center}
+  header h1{margin:0;font-size:1.5rem;letter-spacing:0.2px}
+  header p{margin:6px 0 0;opacity:.95}
+  .wrap{max-width:1200px;margin:22px auto;padding:18px}
+  .top{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .intro{max-width:760px}
+  .contact{background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow);min-width:260px}
+  .contact a{color:var(--accent);text-decoration:none;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+  .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .14s}
+  .card:hover{transform:translateY(-6px)}
+  .media{width:100%;height:180px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#fafafa);overflow:hidden}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+  .price{font-size:1.15rem;font-weight:800;color:#071133}
+  .title{font-weight:700;margin:8px 0}
+  .desc{color:var(--muted);font-size:.96rem;margin-top:6px;min-height:42px}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;color:#fff;background:var(--accent);font-weight:700;border:none;cursor:pointer}
+  .btn.secondary{background:#374151}
+  .small{font-size:.88rem;color:var(--muted)}
+  footer{margin-top:28px;padding:18px 0;text-align:center;color:var(--muted);font-size:.9rem}
+  /* modal */
+  .modal{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:9999}
+  .panel{background:var(--card);padding:18px;border-radius:12px;width:92%;max-width:480px;box-shadow:0 12px 40px rgba(2,6,23,0.3)}
+  .row{display:flex;gap:8px;align-items:center;margin-top:10px}
+  input[type="number"], input[type="text"]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee}
+  @media(max-width:700px){ .top{flex-direction:column;align-items:stretch} .contact{width:100%} .media{height:140px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Compra Venta Express JJ</h1>
+  <p>Electrodomésticos, herramientas y artículos al mejor precio · Envíos en España</p>
+</header>
+
+<main class="wrap">
+  <div class="top">
+    <div class="intro">
+      <h2 style="margin:0 0 6px">Productos destacados</h2>
+      <p class="small" style="margin:0 0 12px">Compra por WhatsApp o Paga por PayPal. Entregas y recogida en Córdoba. Si quieres factura, contacta.</p>
+    </div>
+
+    <aside class="contact">
+      <div style="font-weight:800">Contacto</div>
+      <div style="margin-top:8px" class="small">WhatsApp / Tel: <a href="https://wa.me/34633314139" target="_blank">+34 633 314 139</a></div>
+      <div style="margin-top:8px" class="small">Email: <a href="mailto:compraventaexpress@gmail.com">compraventaexpress@gmail.com</a></div>
+      <div style="margin-top:12px"><a class="btn" href="https://wa.me/34633314139?text=Hola%20quiero%20informaci%C3%B3n" target="_blank">Contacto por WhatsApp</a></div>
+    </aside>
+  </div>
+
+  <section class="grid" id="productsGrid">
+    <!-- generado por JS -->
+  </section>
+
+  <section style="margin-top:22px">
+    <h3 style="margin:0 0 8px">Cómo comprar</h3>
+    <ol style="color:var(--muted)">
+      <li>Pulsar <b>Pedir por WhatsApp</b> o usar el modal <b>Comprar</b>.</li>
+      <li>Confirmar disponibilidad y método de envío con el vendedor.</li>
+      <li>Pagar con PayPal si lo prefieres (se abrirá PayPal.me con el importe).</li>
+    </ol>
+  </section>
+
+  <footer>© 2025 Compra Venta Express JJ · Email: compraventaexpress@gmail.com · Tel: +34 633 314 139</footer>
+</main>
+
+<!-- Modal compra -->
+<div id="modal" class="modal" role="dialog" aria-hidden="true">
+  <div class="panel" role="document">
+    <h3 id="m-title">Comprar</h3>
+    <p id="m-price" style="font-weight:800;margin:6px 0 0"></p>
+
+    <div style="margin-top:12px">Cantidad</div>
+    <div class="row"><input id="m-qty" type="number" value="1" min="1" /></div>
+
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+      <button class="btn secondary" onclick="closeModal()">Cerrar</button>
+      <button class="btn" id="m-ws">Pedir por WhatsApp</button>
+      <button class="btn" id="m-pp">Pagar con PayPal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== Datos de productos (edítalos aquí si quieres) ====== */
+const PRODUCTS = [
+  {
+    id: 'robot-e5',
+    title: 'Xiaomi Robot Vacuum E5',
+    price: 150,
+    desc: 'Robot aspirador inteligente Xiaomi E5 — control por app, buena batería y potencia de succión.',
+    // SVG inline: simple estético (no enlaces externos)
+    svg: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'>
+            <rect width='100%' height='100%' rx='20' fill='#f8fafc'/>
+            <g transform='translate(60,40)'>
+              <circle cx='220' cy='120' r='100' fill='#e6eefc'/>
+              <rect x='110' y='220' width='220' height='40' rx='8' fill='#dfeffd'/>
+              <text x='220' y='120' text-anchor='middle' font-size='30' fill='#0b3a66' font-family='Arial'>Xiaomi E5</text>
+            </g></svg>`
+  },
+  {
+    id: 'batidora-cecotec',
+    title: 'Cecotec Powertwist 500 Pro',
+    price: 50,
+    desc: 'Batidora de varilla 500W, 5 velocidades, función turbo y accesorios incluidos.',
+    svg: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'>
+            <rect width='100%' height='100%' rx='20' fill='#fff7ed'/>
+            <g transform='translate(40,30)'>
+              <rect x='180' y='60' width='70' height='180' rx='12' fill='#ffd6a5'/>
+              <rect x='220' y='40' width='10' height='30' fill='#ff8c42'/>
+              <text x='230' y='170' text-anchor='middle' font-size='22' fill='#7a3b00' font-family='Arial'>Cecotec</text>
+            </g></svg>`
+  },
+  {
+    id: 'producto-2',
+    title: 'Patinete Eléctrico (Ref.)',
+    price: 80,
+    desc: 'Patinete plegable, velocidad hasta 25 km/h, batería de larga duración. Perfecto para ciudad.',
+    svg: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'>
+            <rect width='100%' height='100%' rx='20' fill='#f2fdf7'/>
+            <g transform='translate(40,40)'>
+              <rect x='80' y='160' width='360' height='40' rx='10' fill='#d7f5e6'/>
+              <circle cx='120' cy='220' r='32' fill='#b6e6c8'/>
+              <circle cx='420' cy='220' r='32' fill='#b6e6c8'/>
+              <text x='260' y='130' text-anchor='middle' font-size='22' fill='#0b6b3b'>Patinete</text>
+            </g></svg>`
+  },
+  {
+    id: 'producto-3',
+    title: 'Multiherramienta Dremel (Ref.)',
+    price: 70,
+    desc: 'Multiherramienta para bricolaje con accesorios. Ideal para manualidades y reparaciones.',
+    svg: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'>
+            <rect width='100%' height='100%' rx='20' fill='#f7f7ff'/>
+            <g transform='translate(60,30)'>
+              <rect x='200' y='80' width='40' height='160' rx='10' fill='#dfe3ff'/>
+              <text x='220' y='140' text-anchor='middle' font-size='20' fill='#283593'>Dremel</text>
+            </g></svg>`
+  },
+  {
+    id: 'producto-4',
+    title: 'Pack Cocina (Ref.)',
+    price: 100,
+    desc: 'Pack de accesorios y electrodomésticos pequeños. Ideal para regalo o reventa.',
+    svg: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'>
+            <rect width='100%' height='100%' rx='20' fill='#fff8f4'/>
+            <g transform='translate(50,40)'>
+              <rect x='80' y='80' width='140' height='120' rx='12' fill='#ffe7d6'/>
+              <rect x='260' y='100' width='160' height='90' rx='10' fill='#ffd7c2'/>
+              <text x='260' y='200' text-anchor='middle' font-size='20' fill='#7a3b00'>Pack</text>
+            </g></svg>`
+  }
+];
+
+/* ====== Renderizado de productos ====== */
+const grid = document.getElementById('productsGrid');
+
+function renderProducts(){
+  grid.innerHTML = '';
+  PRODUCTS.forEach(p=>{
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="media" role="img" aria-label="${p.title}">
+        ${p.svg}
+      </div>
+      <div style="margin-top:10px">
+        <div class="title">${p.title}</div>
+        <div class="desc">${p.desc}</div>
+        <div class="meta">
+          <div class="price">${p.price}€</div>
+          <div>
+            <button class="btn" onclick="openBuy('${p.id}')">Comprar</button>
+            <button class="btn secondary" onclick="whatsDirect('${p.id}')">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+renderProducts();
+
+/* ====== Modal y acciones de compra ====== */
+const modal = document.getElementById('modal');
+let active = null;
+
+function openBuy(id){
+  active = PRODUCTS.find(x=>x.id===id);
+  document.getElementById('m-title').innerText = active.title;
+  document.getElementById('m-price').innerText = active.price + ' € / unidad';
+  document.getElementById('m-qty').value = 1;
+  modal.style.display = 'flex';
+
+  // WhatsApp action
+  document.getElementById('m-ws').onclick = ()=>{
+    const qty = parseInt(document.getElementById('m-qty').value||1);
+    const text = encodeURIComponent(`Hola, quiero comprar ${qty} x ${active.title} (precio ${active.price}€). ¿Está disponible?`);
+    window.open('https://wa.me/34633314139?text=' + text, '_blank');
+  };
+
+  // PayPal action (PayPal.me)
+  document.getElementById('m-pp').onclick = ()=>{
+    const qty = parseInt(document.getElementById('m-qty').value||1);
+    const total = (active.price * qty).toFixed(2);
+    // Paypal.me link - abre con cantidad
+    const url = `https://www.paypal.com/paypalme/josejimenezmaestre228/${encodeURIComponent(total)}`;
+    window.open(url, '_blank');
+  };
+}
+function closeModal(){ modal.style.display = 'none'; active = null; }
+
+/* quick owner tool: cambiar precio desde consola (ej: __updateProductPrice('robot-e5',140)) */
+window.__updateProductPrice = function(id,newPrice){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(p){ p.price = Number(newPrice); renderProducts(); }
+};
+
+/* WhatsApp directo desde tarjeta */
+function whatsDirect(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  const text = encodeURIComponent(`Hola, quiero información sobre: ${p.title} (precio ${p.price}€).`);
+  window.open('https://wa.me/34633314139?text=' + text, '_blank');
+}
+
+/* Accessibility: cerrar modal con ESC o clic fuera */
+window.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+modal.addEventListener('pointerdown', (ev)=>{ if(ev.target===modal) closeModal(); });
+
+</script>
+</body>
+  </html>
+  Add index.html - tienda profesional
